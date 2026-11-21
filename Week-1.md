@@ -51,6 +51,8 @@ g>The signal.</strong> The receiver works at 20 Msps with a 64-point FFT. An OFD
 <img width="708" height="456" alt="result_gnuradio_cn" src="https://github.com/user-attachments/assets/a380ac16-09eb-4e82-9813-df3ef15a75e4" />
 
 <img width="1417" height="774" alt="fig2_annotated" src="https://github.com/user-attachments/assets/80da9419-ac86-49a4-b7f4-177ba621102f" />
+<img width="1417" height="754" alt="fig2_tail_comparison" src="https://github.com/user-attachments/assets/24701a26-cda9-4980-a252-473072dcf4ae" />
+
 
 <h2 dir="ltr">Limitations observed</h2>
 
