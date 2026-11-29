@@ -1,78 +1,64 @@
-<html>
-<body>
-<!--StartFragment--><h1 dir="ltr">Week 1: Frame detection circuit</h1>
+## Week 1: Frame detection circuit
 
-<p dir="ltr">This week the construction of the 802.11a receiver began, starting with the frame detection circuit. The work consisted of building, in GNU Radio Companion, the chain of blocks that the paper "An IEEE 802.11a/g/p OFDM Receiver for GNU Radio" (Bloessl et al., SRIF 2013, Section 2.2) uses to detect the start of a frame, and of reproducing the graph of its Figure 2 in order to understand faithfully what each block does.</p>
+This week the construction of the 802.11a receiver began, starting with the frame detection circuit. The work consisted of building and running, in GNU Radio Companion, the chain of blocks from the paper *"An IEEE 802.11a/g/p OFDM Receiver for GNU Radio"* to detect the start of a frame, and reproducing Figure 2 to see how the autocorrelation coefficient c[n] and average power p[n] behave under different signal and channel conditions.
 
-<h2 dir="ltr">Objectives</h2>
+### Objectives
+* Build the paper's frame detection circuit and identify the blocks that compute the autocorrelation, the power, and the normalised coefficient.
+* Obtain a graph like Figure 2 of the paper (c[n] and p[n] during frame reception) from a simulated IEEE 802.11a/g transmitter.
+* Study the effect of the window length Nwin, RX gain, AWGN noise, MCS, payload length, and inter-frame silence on the detection metric.
 
-<ul dir="ltr">
-<li>Build the frame detection circuit of the paper and identify the blocks that compute the autocorrelation, the power and the normalised coefficient.</li>
-<li>Obtain a graph like Figure 2 of the paper (the correlation coefficient c[n] during a frame) from a signal whose content is known.</li>
-<li>Study the effect of the window length Nwin on that graph.</li>
-</ul>
+---
 
-<h2 dir="ltr">Background used</h2>
+### Background & System Parameters
 
-<p dir="ltr"><stron
-<img width="1417" height="774" alt="fig2_annotated" src="https://github.com/user-attachments/assets/8766ca91-8a44-4773-ae78-f6d114fd1e32" />
-g>The signal.</strong> The receiver works at 20 Msps with a 64-point FFT. An OFDM symbol is 80 samples (16 of cyclic prefix and 64 of data). A frame starts with the <em>short training sequence</em> (STS): a pattern of 16 samples repeated 10 times, 160 samples in total (8 µs). It is followed by the long training sequence (LTS) and by the signal and data fields.</p>
+| Parameter / Concept | Value / Formula | Role & Explanation |
+| :--- | :--- | :--- |
+| **Bandwidth & Sampling Rate** | 20 MHz / 20 Msps (Ts = 50 ns) | Baseband complex sampling rate of the receiver |
+| **IFFT / FFT Size** | 64 points | Sub-carrier spacing Δf = 20 MHz / 64 = 312.5 kHz |
+| **Sub-carrier Allocation** | 48 Data + 4 Pilots + 12 Null/Guard | Pilots at -21, -7, 7, 21; DC (0) and edge guard bands (-32..-27, 27..31) nulled |
+| **OFDM Symbol Duration** | 80 samples (4.0 µs) | 64 data samples (3.2 µs) + 16 samples Cyclic Prefix (0.8 µs) |
+| **Short Training Sequence (STS)** | 160 samples (8.0 µs) | 16-sample pattern (0.8 µs) repeated 10 times; uses only sub-carriers k = 4m (±4 to ±24), giving a period of 64 / 4 = 16 samples |
+| **Time-Domain Detection** | Autocorrelation (Schmidl & Cox) | FFT cannot run before symbol alignment is known; autocorrelation needs 1 complex multiplication per sample instead of 16 for a matched filter |
 
-<p dir="ltr">OFDM places the data symbols on orthogonal sub-carriers (spacing Δf = 1/T_OFDM = 20 MHz / 64 = 312.5 kHz) and generates the time signal with an IFFT, a cyclic prefix (guard interval) is prepended to each symbol. The STS is generated the same way, but only with sub-carriers that are multiples of 4 (k = 4m, indices ±4 … ±24). Then</p>
+---
 
-<p dir="ltr">x[n+16] = (1/64) Σ X[k] e^{j2πkn/64} · e^{j2π·4m·16/64} = x[n], because e^{j2πm} = 1,</p>
+### Work Done: Transmitter & Detection Circuit
 
-<p dir="ltr">i.e. a comb of sub-carriers spaced D apart gives a time signal with period N/D = 64/4 = 16 samples. This periodicity is what the detection circuit exploits.</p>
+* **Autocorrelation a[n]:** Delays the signal by 16 samples, takes the complex conjugate, multiplies by the current sample, sums over a window of Nwin samples (Decimating FIR Filter), and takes the magnitude ||.
+* **Average Power p[n]:** Squares the signal magnitude (Complex to Mag^2) and sums over a window of Nwin + 16 samples (Decimating FIR Filter).
+* **Normalised Coefficient c[n]:** Divides |a[n]| by p[n], keeping the output between 0 and 1.
 
-<p dir="ltr"><strong>Why detection is done in the time domain.</strong> The FFT can only be applied once the receiver knows where an OFDM symbol starts, so the first task is to find the start of the frame without it. The paper uses the autocorrelation of the STS instead of a matched filter because a matched filter would need 16 complex multiplications per input sample instead of one (footnote 3 of the paper); the matched filter is used later, when less data has to be processed.</p>
+During the STS, samples 16 positions apart match, so the terms add up coherently and c[n] stays close to 1. During noise or random data, phases cancel out and c[n] stays near 0. Dividing by p[n] makes c[n] independent of signal strength, so one threshold works for both weak and strong frames.
 
-<h2 dir="ltr">Work done</h2>
+---
 
-<h3 dir="ltr">The detection circuit</h3>
+### Experimental Observations
 
-<p dir="ltr">Since the STS repeats every 16 samples, s[n] is similar to s[n+16]. The circuit computes, over a sliding window of Nwin samples:</p>
+| Parameter / Test Case | Observed Effect on c[n] and p[n] | Theoretical Explanation |
+| :--- | :--- | :--- |
+| **Baseline (Nwin = 48, low noise)** | In noise, c[n] ≈ 0. When the STS arrives, c[n] forms a flat plateau near 1.0 (97 samples wide), then drops to ≈ 0 during data symbols. | The 16-sample repetition of the STS separates the frame start from noise and random data. |
+| **Small Nwin (e.g., 16)** | Fast rising and falling edges, but noisy curve with false spikes outside the STS. | Averaging over fewer samples filters less noise, increasing false alarms. |
+| **Large Nwin (e.g., 128)** | Very smooth curve with little noise, but slow rise time and a shorter plateau. | Stronger smoothing adds delay and narrows the window available to cross the threshold. |
+| **Limit case Nwin >= 145** | The flat plateau disappears completely (c[n] peaks and immediately drops). | The plateau width is 145 - Nwin samples; for Nwin >= 145, the window is larger than the usable STS overlap. |
+| **Reducing Ganho RX** | Average power p[n] drops, while the c[n] plateau stays close to 1.0 (while SNR is good). | Normalising by p[n] makes detection independent of signal attenuation or distance. |
+| **Increasing Ruído AWGN** | The c[n] plateau drops and fluctuates below the detection threshold (0.8). | Low SNR breaks the phase alignment between samples 16 positions apart, preventing detection. |
+| **Changing MCS or Payload** | Changes the duration and power level in p[n], but does not affect the c[n] plateau. | The STS preamble is always sent the same way regardless of modulation or packet size. |
+| **Reducing Silêncio (< 480)** | Consecutive frames appear very close together in the time sink. | Shows the receiver's limit when frames arrive back-to-back (e.g., a CTS right after an RTS). |
 
-<ul dir="ltr">
-<li>autocorrelation with lag 16: a[n] = Σ conj(x[k−16]) · x[k]</li>
-<li>power: p[n] = Σ |x[k]|² over the same window</li>
-<li>normalised coefficient: <strong>c[n] = |a[n]| / p[n]</strong> (equations 1 to 3 of the paper)</li>
-</ul>
+---
 
-<p dir="ltr">Inside the STS every product conj(x[k−16])·x[k] is ≈ |x|², a real positive number, so the terms add up coherently and c ≈ 1. In noise or data the phases are random, the terms cancel and c stays small. Normalising by the power makes c independent of the absolute signal level, so one threshold serves weak and strong frames.</p>
+### Limitations Observed
+* **Periodicity-only check:** The circuit only looks for a 16-sample repetition, so any periodic interference with period 16 can raise c[n].
+* **No frame decision yet:** This flowgraph only plots c[n]; deciding a frame has started requires a threshold (e.g., 0.8) and at least 3 consecutive samples above it, which is done by OFDM Sync Short in Week 2.
+* **Back-to-back frames:** Because the receiver copies a fixed number of samples after a detection, a second frame arriving immediately after the first (like a CTS after an RTS) is missed.
 
+---
 
-<ul dir="ltr">
-<li>The plateau with both windows inside the STS has <strong>145 − Nwin</strong> samples; for Nwin ≥ 145 it no longer exists, because the window is larger than the STS.</li>
-<li><strong>Small Nwin:</strong> fast response, but more noise outside the frame, hence more false alarms.</li>
-<li><strong>Large Nwin:</strong> smoother curve with less noise, but the rise is slower and the plateau shorter, which delays the detection and shortens the window in which the threshold can be crossed.</li>
-<li>Nwin = 48 is a compromise between the two, and is the value chosen in the paper.</li>
-</ul>
+### Files
+* demo_s1_autocorrelacao.grc / demo_s1_autocorrelacao.py — GNU Radio Companion flowgraph and generated Python script implementing the 802.11a/g TX chain, AWGN channel, and Schmidl & Cox autocorrelation detector using Decimating FIR Filter blocks matching Figure 1 of the paper.
 
-<img width="708" height="456" alt="result_gnuradio_cn" src="https://github.com/user-attachments/assets/a380ac16-09eb-4e82-9813-df3ef15a75e4" />
+<img width="767" height="451" alt="Captura de ecrã 2026-11-29 233710" src="https://github.com/user-attachments/assets/5b6b9e86-f35b-40ae-b558-dc92396adb29" />
 
-<img width="1417" height="774" alt="fig2_annotated" src="https://github.com/user-attachments/assets/80da9419-ac86-49a4-b7f4-177ba621102f" />
-<img width="1417" height="754" alt="fig2_tail_comparison" src="https://github.com/user-attachments/assets/24701a26-cda9-4980-a252-473072dcf4ae" />
+### Next Steps
 
-
-<h2 dir="ltr">Limitations observed</h2>
-
-<ul dir="ltr">
-<li>The circuit only looks for the repetition of the STS: any signal with period 16 can trigger it.</li>
-<li>The detection only produces a number c[n]; deciding that there is a frame needs a threshold and a minimum number of consecutive samples above it (three in the paper). That is the role of the next block, OFDM Sync Short (Week 2).</li>
-<li>Per the paper, the number of samples passed on after detection is fixed, and a second frame arriving shortly after the first (for example a CTS after an RTS) is not detected.</li>
-</ul>
-
-<h2 dir="ltr">7. Files</h2>
-
-<ul dir="ltr">
-<li><code dir="ltr">files/gen_sts.py</code> generates both test signals and computes c[n] in numpy (a reference to compare with GNU Radio).</li>
-<li><code dir="ltr">files/sts_test.cfile</code> STS followed by silence (760 complex float32 samples).</li>
-<li><code dir="ltr">files/frame_test.cfile</code> STS followed by OFDM-like symbols (1400 samples).</li>
-<li><code dir="ltr">files/wifi_detect.grc</code> the detection flowgraph. The <code dir="ltr">File Source</code> path is relative; if you get "can't open file", use the full path. To use the second signal, change the file name in the <code dir="ltr">File Source</code>.</li>
-</ul>
-
-<h2 dir="ltr">8. Next steps</h2>
-
-<p dir="ltr">Week 2: the OFDM Sync Short block, the meaning of its thresholds, how changing them affects detection, and a case where the approach breaks.</p><!--EndFragment-->
-</body>
-</html>
+* **Week 2:** Study the OFDM Sync Short block, the meaning of its thresholds, how changing them affects detection, and demonstrate a case where the approach breaks.
