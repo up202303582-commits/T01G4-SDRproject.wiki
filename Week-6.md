@@ -39,7 +39,9 @@ x = np.fromfile('Sample3_20MHz_Channel100.bin', dtype=np.complex64)
 print(len(x), len(x) / 20e6, 's', np.abs(x).max())
 ```
 
-<img width="824" height="464" alt="image" src="https://github.com/user-attachments/assets/38268f6c-edb3-4863-a196-89f269884ee6" />
+<img src="https://github.com/user-attachments/assets/38268f6c-edb3-4863-a196-89f269884ee6" alt="Figure 1: Spectrum of the recording (spec), centred on 5500 MHz." />
+
+*Figure 1: Spectrum of the recording (spec), centred on 5500 MHz.*
 
 The spectrum is flat over most of the 20 MHz and falls at the edges, as expected for the 52 occupied OFDM sub-carriers (±8.3 MHz). The narrow peak at 5500 MHz is the DC offset (local oscillator leakage) of the receiver that made the recording; 802.11a leaves the DC sub-carrier empty precisely so that this does not matter.
 
@@ -64,7 +66,9 @@ Starting from `demo_s6_mac_pipeline.grc`:
 
 The same steps work for other recordings if the sample rate (10 MS/s for 802.11p) and `freq` are changed. If a file is interleaved int16 (`sc16`) instead of fc32, use a File Source with Output Type *short* followed by *IShort To Complex*.
 
-<img width="1601" height="676" alt="image" src="https://github.com/user-attachments/assets/da6e5ddd-3de0-47a2-bf51-8de1ef7fe88a" />
+<img src="https://github.com/user-attachments/assets/da6e5ddd-3de0-47a2-bf51-8de1ef7fe88a" alt="Figure 2: The File Source version of the flowgraph." />
+
+*Figure 2: The File Source version of the flowgraph.*
 
 ---
 
@@ -189,9 +193,13 @@ One more address, `55:8a:ba:17:9e:0f`, appears as transmitter of 3 frames. It is
 
 #### 4.3 Preamble of a real frame
 
-<img width="740" height="335" alt="image" src="https://github.com/user-attachments/assets/824d6d4c-af72-42ad-b30f-20b89af1fa56" />
+<img src="https://github.com/user-attachments/assets/824d6d4c-af72-42ad-b30f-20b89af1fa56" alt="Figure 3: c[n] of the real recording (sink_c)." />
 
-<img width="740" height="460" alt="image" src="https://github.com/user-attachments/assets/5b01ba07-ecfa-4fe9-9e5c-054dbbcb2566" />
+*Figure 3: c[n] of the real recording (sink_c).*
+
+<img src="https://github.com/user-attachments/assets/5b01ba07-ecfa-4fe9-9e5c-054dbbcb2566" alt="Figure 4: Correlation with the LTS (sink_ltf)." />
+
+*Figure 4: Correlation with the LTS (sink_ltf).*
 
 As in Figures 2 and 3 of the paper and in [Week 3](Week-3#44-real-signal-received-with-the-pluto), now on known 802.11a frames: c[n] rises to about 0.75 (the maximum 48/64 with our normalisation) during the STS and falls to about 0.1 when the LTS begins. The matched filter shows two narrow LTS peaks about 3.2 µs (64 samples) apart, well above the rest of the frame. To capture them, the time sinks were set to trigger mode *Normal* (c[n] at 0.7, LTS correlation at 0.3, 5 µs pre-trigger) and the File Source skipped the first second of the recording (Offset = 20 000 000 samples), where there are no valid frames.
 
@@ -199,7 +207,9 @@ Note that the trigger level of the LTS sink in the weekly flowgraph (40) was cho
 
 #### 4.4 Constellations, SNR and frequency offset
 
-<img width="724" height="458" alt="image" src="https://github.com/user-attachments/assets/23f82542-4392-4ddf-bb7a-66de52462c2e" />
+<img src="https://github.com/user-attachments/assets/23f82542-4392-4ddf-bb7a-66de52462c2e" alt="Figure 5: Constellation after the Frame Equalizer, about 100 symbols of 16-QAM frames from the recording." />
+
+*Figure 5: Constellation after the Frame Equalizer, about 100 symbols of 16-QAM frames from the recording.*
 
 The 16 clusters of 16-QAM are clearly separated. To see many symbols at once, the `symbols` port of the equalizer was connected through a *PDU to Tagged Stream* block to a constellation sink of type Complex with 4800 points; with the original *Complex Message* sink each new symbol replaces the previous one, so only 48 points are visible. While the recording plays, some frames appear as a shapeless cloud: those are the frames that fail the FCS (low SNR, or HT/VHT frames whose data is not 802.11a, see Section 5).
 
@@ -212,7 +222,9 @@ The 16 clusters of 16-QAM are clearly separated. To see many symbols at once, th
 
   <!-- counted with awk in 5 kHz bins (int() truncates towards zero, so the bins near 0 are approximate) -->
 
-<img width="755" height="585" alt="image" src="https://github.com/user-attachments/assets/6479c76c-35dc-4e2b-a906-ca346a79230d" />
+<img src="https://github.com/user-attachments/assets/6479c76c-35dc-4e2b-a906-ca346a79230d" alt="Figure 6: cdig_80211a.pcap opened in Wireshark: 201 frames (client addresses blurred)." />
+
+*Figure 6: cdig_80211a.pcap opened in Wireshark: 201 frames (client addresses blurred).*
 
 The pcap starts with six beacons sent within 8 ms by `Cisco_17:9e:0a` to `…:0f` (Wireshark resolves the vendor from the address), followed by Block Acks to client stations.
 
@@ -272,7 +284,9 @@ $$\mathrm{SNR_{dB}} = 20\log_{10}(\mathrm{gain}/\mathrm{noise})$$
 
 We kept `noise` = 0.1 and changed `gain`. At a computed 20 dB, the `snr` printed by the receiver was 19.8 to 21.2 dB (three consecutive frames), so the formula holds to within about 1 dB.
 
-<img width="1050" height="600" alt="image" src="https://github.com/user-attachments/assets/89a70d8a-cbc8-46d7-aac8-3a2455f87b5a" />
+<img src="https://github.com/user-attachments/assets/89a70d8a-cbc8-46d7-aac8-3a2455f87b5a" alt="Figure 7: Frame delivery ratio vs. SNR for each MCS." />
+
+*Figure 7: Frame delivery ratio vs. SNR for each MCS.*
 
 | MCS | PDR at the last point below | First measured SNR with PDR ≥ 0.9 (dB) |
 | :--- | :--- | ---: |
@@ -295,7 +309,9 @@ On the real recording, the median SNR (19.2 dB) would allow 36 Mb/s, so the miss
 
 The threshold was studied in simulation in [Week 2](Week-2); here it is applied to real traffic. For each value we counted the Sync Short detections and the frames decoded from the whole recording (LS, `freq` = 5.5 GHz).
 
-<img width="1050" height="540" alt="image" src="https://github.com/user-attachments/assets/95ec6b37-0a77-4da9-84de-732d9ac8e295" />
+<img src="https://github.com/user-attachments/assets/95ec6b37-0a77-4da9-84de-732d9ac8e295" alt="Figure 8: Detections and decoded frames vs. threshold, real recording (log scale; at 0.80 both are zero)." />
+
+*Figure 8: Detections and decoded frames vs. threshold, real recording (log scale; at 0.80 both are zero).*
 
 | Threshold | 0.30 | 0.40 | 0.50 | **0.56** | 0.65 | 0.70 | 0.75 | 0.80 |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
