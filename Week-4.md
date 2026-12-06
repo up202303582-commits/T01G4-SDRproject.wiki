@@ -458,7 +458,7 @@ On air the noise cannot be set, so the signal was lowered with the TX attenuatio
 
 Decoding stops between 40 and 55 dB; at 9.9 dB about half the frames still decode (simulation: 99.7 % at 5.6 dB), likely because of filter ISI and 2.4 GHz interference on top of the noise. At 55–75 dB Sync Short and Sync Long still fire 500–1200 times on noise and Wi-Fi, so on air **only decoded frames count**. The SNR does not fall 1 dB per dB (probably TX→RX coupling on the board; not investigated).
 
-### 12.6 Constellations
+### 12.6 Constellations and Wireshark
 
 ![Figure 15](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/fig15_pluto_constellations.png)
 
@@ -504,4 +504,3 @@ Every decoded frame is also written to the run's `.pcap`: `P4s2_Q0.pcap` (64QAM)
 | `Week_04/pluto/` | `demo_s5_pluto.py`, `demo_s5_pluto_phase_probe.py`, `run_pluto.py`, `RUN_W4_*.bat`, `p4stats.py` |
 | `Week_04/pluto/runs/` | Pluto logs and Wireshark files (`P4_*`, `P4s_*`, `P4s2_*`) |
 | `Week_04/images/week4/` | all figures; `proof_*` = console screenshots; `raw/` = full-size GUI screenshots |
-
