@@ -502,5 +502,6 @@ Every decoded frame is also written to the run's `.pcap`: `P4s2_Q0.pcap` (64QAM)
 | `Week_04/week4_plots.py`, `week4_pluto_plots.py` | draw Figures 2–4, 6, 8, 9 and 11–14 from the measured numbers |
 | `Week_04/runs/*.log` | simulation logs (E2_sl*, E3_*, E3Q_*, E5_n*, E6_s2v) |
 | `Week_04/pluto/` | `demo_s5_pluto.py`, `demo_s5_pluto_phase_probe.py`, `run_pluto.py`, `RUN_W4_*.bat`, `p4stats.py` |
-| `Week_04/pluto/runs/` | Pluto logs and Wireshark files (`P4_*`, `P4s_*`, `P4s2_*`) |
+| `Week_04/PLUTO_runs_1/`, `Week_04/PLUTO_runs_1 (2)/` | Pluto logs and Wireshark files (`P4_*`, `P4s_*`, `P4s2_*`), split in two folders because of GitHub's 100-file upload limit |
 | `Week_04/images/week4/` | all figures; `proof_*` = console screenshots; `raw/` = full-size GUI screenshots |
+
