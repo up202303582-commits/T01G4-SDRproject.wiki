@@ -342,8 +342,8 @@ Three regions are visible:
 ---
 
 ### Files
-* `Semana_06/demo_s6_mac_pipeline.grc` — weekly flowgraph (simulated transmitter).
-* `Semana_06/demo_s6_mac_pipeline_file.grc` — the same receiver fed by `Sample3_20MHz_Channel100.bin` (Section 2).
+* `Week_06/demo_s6_mac_pipeline.grc` — weekly flowgraph (simulated transmitter).
+* `Week_06/demo_s6_mac_pipeline_file.grc` — the same receiver fed by `Sample3_20MHz_Channel100.bin` (Section 2).
 * `Sample3_20MHz_Channel100.zip` — the recording (credits: Valentino Gonçalves).
 * `grafico_pdr.py` — plots Figures 7 and 8 from our measured CSV files (`pdr.csv`, `threshold.csv`).
 

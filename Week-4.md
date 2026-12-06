@@ -93,7 +93,7 @@ The first 128 samples are T1 and T2; then of every 80 samples the 16 CP samples 
 A probe was added next to Sync Long: the same LTS matched filter, normalised by the power over 64 samples (perfect match = 1), shown in a time sink triggered at 0.8.
 
 <a name="fig1"></a>
-![Figure 1](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/fig01_clong_measured.png)
+![Figure 1](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/fig01_clong_measured.png)
 
 *Figure 1: `c_long[n]` at noise 0.05. T1 and T2 reach 1.0, 3.2 µs (64 samples) apart. The side peak (~0.5) 64 samples before T1 comes from GI2, a copy of the second half of the LTS.*
 
@@ -105,7 +105,7 @@ A probe was added next to Sync Long: the same LTS matched filter, normalised by 
 
 \* cursor resolution about ±0.2 µs; expected 64 / 20 MHz = 3.2 µs.
 
-![Figure 2](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/fig02_peaks_vs_noise.png)
+![Figure 2](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/fig02_peaks_vs_noise.png)
 
 *Figure 2: measured peaks against √(SNR/(1+SNR)): the signal adds coherently, the noise only adds to the normalising power.*
 
@@ -132,14 +132,14 @@ A probe was added next to Sync Long: the same LTS matched filter, normalised by 
 | 320 (default) | 294 | 294 | 294 | 100 % |
 | 480 | 317 | 317 | 317 | 100 % |
 
-![Figure 3](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/fig03_sync_length.png)
+![Figure 3](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/fig03_sync_length.png)
 
 *Figure 3: every frame is tagged at every length, but decoding only works from 220 on.*
 
 <details>
 <summary><b>Proof: console counts for Experiment 2</b></summary>
 
-![console counts for Experiment 2](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/proof_exp2_counts.png)
+![console counts for Experiment 2](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/proof_exp2_counts.png)
 
 </details>
 
@@ -173,20 +173,20 @@ A live slider `delay_offset` = τ sets Sync Long's delay to `sync_length + τ`. 
 
 Noise 0.05, LS equalizer. "–" = not measured (the 64QAM +1/+4 runs were invalid, see Method).
 
-![Figure 4](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/fig04_delay_offset.png)
+![Figure 4](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/fig04_delay_offset.png)
 
 *Figure 4: decoded fraction vs τ (bars BPSK, diamonds 64QAM) and the predicted pilot-sum size (grey); red ✕ = sum exactly zero.*
 
-![Figure 5](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/fig05_constellations_bpsk.png)
+![Figure 5](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/fig05_constellations_bpsk.png)
 
 *Figure 5: BPSK constellations per τ. At +8 the points sit at ±7, at +16 at ±3.*
 
 <details>
 <summary><b>Proof: console counts and full-size screenshots</b></summary>
 
-![console counts for Experiment 3](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/proof_exp3_counts.png)
+![console counts for Experiment 3](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/proof_exp3_counts.png)
 
-BPSK: [−16](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/raw/gui_bpsk_delay_m16.png) · [−8](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/raw/gui_bpsk_delay_m8.png) · [−4](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/raw/gui_bpsk_delay_m4.png) · [−2](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/raw/gui_bpsk_delay_m2.png) · [−1](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/raw/gui_bpsk_delay_m1.png) · [0](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/raw/gui_bpsk_delay_0.png) · [+4](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/raw/gui_bpsk_delay_p4.png) · [+8](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/raw/gui_bpsk_delay_p8.png) · [+8 (2)](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/raw/gui_bpsk_delay_p8_hold.png) · [+12](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/raw/gui_bpsk_delay_p12.png) · [+16](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/raw/gui_bpsk_delay_p16.png) · [+20](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/raw/gui_bpsk_delay_p20.png) · [+24](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/raw/gui_bpsk_delay_p24.png) — 64QAM: [0](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/raw/gui_64qam_delay_0.png) · [−20](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/raw/gui_64qam_delay_m20.png)
+BPSK: [−16](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/raw/gui_bpsk_delay_m16.png) · [−8](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/raw/gui_bpsk_delay_m8.png) · [−4](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/raw/gui_bpsk_delay_m4.png) · [−2](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/raw/gui_bpsk_delay_m2.png) · [−1](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/raw/gui_bpsk_delay_m1.png) · [0](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/raw/gui_bpsk_delay_0.png) · [+4](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/raw/gui_bpsk_delay_p4.png) · [+8](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/raw/gui_bpsk_delay_p8.png) · [+8 (2)](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/raw/gui_bpsk_delay_p8_hold.png) · [+12](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/raw/gui_bpsk_delay_p12.png) · [+16](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/raw/gui_bpsk_delay_p16.png) · [+20](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/raw/gui_bpsk_delay_p20.png) · [+24](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/raw/gui_bpsk_delay_p24.png) — 64QAM: [0](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/raw/gui_64qam_delay_0.png) · [−20](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/raw/gui_64qam_delay_m20.png)
 
 </details>
 
@@ -198,7 +198,7 @@ BPSK: [−16](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/S
 * **64QAM is far less tolerant** (points ~0.3 apart): 39 % at −1, 0 % where BPSK still decodes 58–100 % (−2, −4, +20), and 59 % / 86 % at +2 / +12 ([Figure 7](#fig7)).
 
 <a name="fig7"></a>
-![Figure 7](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/fig07_constellations_64qam.png)
+![Figure 7](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/fig07_constellations_64qam.png)
 
 *Figure 7: 64QAM at τ = 0 (8×8 grid) and τ = −20 (round cloud, ±4 axis).*
 
@@ -212,7 +212,7 @@ $$\left|\sum\right| = 4\,\left|\cos(14\theta)\,\cos(7\theta)\right|, \qquad \the
 
 which is **exactly zero at τ = 8, 16, 24**:
 
-![Figure 6](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/fig06_pilot_phasors.png)
+![Figure 6](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/fig06_pilot_phasors.png)
 
 *Figure 6: the four pilot phasors and their sum (red) for τ = 0, 4, 8, 12, 16.*
 
@@ -257,20 +257,20 @@ The fine estimate (lag 64, 4× longer than lag 16) cuts the error ~7.5×. Statis
 | 0.50 | 7.0 dB | 302 | 302 | 302 | 100 % | 3078 Hz |
 | 0.60 | 5.6 dB | 339 | 339 | 338 | 99.7 % | 3563 Hz |
 
-![Figure 8](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/fig08_snr.png)
+![Figure 8](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/fig08_snr.png)
 
 *Figure 8: aligned and decoded frames vs SNR.*
 
 <a name="fig9"></a>
-![Figure 9](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/fig09_cfo_error.png)
+![Figure 9](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/fig09_cfo_error.png)
 
 *Figure 9: CFO error vs SNR; this page and Week 3 agree within a few percent.*
 
 <details>
 <summary><b>Proof: counts and per-frame SNR / offset</b></summary>
 
-![console counts for Experiment 5](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/proof_exp5_counts.png)
-![SNR example](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/proof_exp5_snr_example.png)
+![console counts for Experiment 5](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/proof_exp5_counts.png)
+![SNR example](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/proof_exp5_snr_example.png)
 
 </details>
 
@@ -294,7 +294,7 @@ The fine estimate (lag 64, 4× longer than lag 16) cuts the error ~7.5×. Statis
 <details>
 <summary><b>Proof: Tag Debug output</b></summary>
 
-![Tag Debug output for Experiment 6](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/proof_exp6_tags.png)
+![Tag Debug output for Experiment 6](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/proof_exp6_tags.png)
 
 </details>
 
@@ -308,7 +308,7 @@ The fine estimate (lag 64, 4× longer than lag 16) cuts the error ~7.5×. Statis
 
 ## 8. The weekly flowgraph
 
-![Figure 10](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/fig10_gui.png)
+![Figure 10](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/fig10_gui.png)
 
 *Figure 10: `demo_s4_sync_long.grc` (BPSK 1/2, noise 0.05): received signal, c[n], the new c_long probe and the constellation.*
 
@@ -393,7 +393,7 @@ Experiments 2–5 were repeated with a **real radio link**: same TX and RX chain
 | Simulation decoded | 0 % | 0 % | 0 % | 0 % | **100 %** | 100 % | 100 % | 100 % |
 | Pluto decoded / 40 s | **0** | **212** | 234 | 209 | 220 | 194 | 163 | 215 |
 
-![Figure 11](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/fig11_pluto_sync_length.png)
+![Figure 11](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/fig11_pluto_sync_length.png)
 
 *Figure 11: simulation (top) vs Pluto (bottom).*
 
@@ -412,7 +412,7 @@ The edge moved from 217→220 to **160→192**. min_plateau 40 makes Sync Short 
 
 Pluto values = decoded frames per 40 s; empty = not measured.
 
-![Figure 12](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/fig12_pluto_delay_offset.png)
+![Figure 12](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/fig12_pluto_delay_offset.png)
 
 *Figure 12: simulation (top) vs Pluto (bottom); red 0 = nothing decoded.*
 
@@ -435,7 +435,7 @@ The Pluto uses one reference clock for TX and RX (it reads +20 Hz at cfo_hz = 0)
 | +140 kHz | 139 732 | 139 894 | −268 Hz | −106 Hz | 165 |
 | **+170 kHz** | **−142 278** | **−142 224** | wrapped | wrapped | **0** |
 
-![Figure 13](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/fig14_pluto_cfo.png)
+![Figure 13](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/fig14_pluto_cfo.png)
 
 *Figure 13: estimated vs set offset; grey band = ±fs/32.*
 
@@ -452,7 +452,7 @@ On air the noise cannot be set, so the signal was lowered with the TX attenuatio
 | 40 dB | 9.9 dB | 1207 | 1207 | 82 | 618 Hz |
 | 55 / 65 / 75 dB | – | 1178 / 693 / 494 | 1178 / 692 / 489 | **0** | – |
 
-![Figure 14](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/fig13_pluto_tx_att.png)
+![Figure 14](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/fig13_pluto_tx_att.png)
 
 *Figure 14: receiver SNR and decoded frames vs TX attenuation.*
 
@@ -460,7 +460,7 @@ Decoding stops between 40 and 55 dB; at 9.9 dB about half the frames still decod
 
 ### 12.6 Constellations
 
-![Figure 15](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/fig15_pluto_constellations.png)
+![Figure 15](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/fig15_pluto_constellations.png)
 
 *Figure 15: GUI during the Pluto runs (c_long probe, constellation after the equalizer, phase probe without/with pilot correction). τ = 0 and +8 give equally tight BPSK clusters; +20 spreads them; 64QAM shows a clean 8×8 grid; at +170 kHz there is no structure (±4 axis).*
 
@@ -469,7 +469,7 @@ Every decoded frame is also written to the run's `.pcap`: `P4s2_Q0.pcap` (64QAM)
 <details>
 <summary><b>Full-size Pluto screenshots</b></summary>
 
-[τ = 0](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/raw/pluto_d0.jpg) · [τ = +8](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/raw/pluto_dp8.jpg) · [τ = +20](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/raw/pluto_dp20.jpg) · [64QAM](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/raw/pluto_q0.jpg) · [CFO +100 kHz](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/raw/pluto_cfo100k.jpg) · [CFO +170 kHz](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_04/images/week4/raw/pluto_cfo170k.jpg)
+[τ = 0](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/raw/pluto_d0.jpg) · [τ = +8](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/raw/pluto_dp8.jpg) · [τ = +20](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/raw/pluto_dp20.jpg) · [64QAM](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/raw/pluto_q0.jpg) · [CFO +100 kHz](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/raw/pluto_cfo100k.jpg) · [CFO +170 kHz](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_04/images/week4/raw/pluto_cfo170k.jpg)
 
 </details>
 
@@ -498,10 +498,10 @@ Every decoded frame is also written to the run's `.pcap`: `P4s2_Q0.pcap` (64QAM)
 
 | File | Content |
 |---|---|
-| `Semana_04/demo_s4_sync_long.grc` | weekly flowgraph (master + probes) |
-| `Semana_04/week4_plots.py`, `week4_pluto_plots.py` | draw Figures 2–4, 6, 8, 9 and 11–14 from the measured numbers |
-| `Semana_04/runs/*.log` | simulation logs (E2_sl*, E3_*, E3Q_*, E5_n*, E6_s2v) |
-| `Semana_04/pluto/` | `demo_s5_pluto.py`, `demo_s5_pluto_phase_probe.py`, `run_pluto.py`, `RUN_W4_*.bat`, `p4stats.py` |
-| `Semana_04/pluto/runs/` | Pluto logs and Wireshark files (`P4_*`, `P4s_*`, `P4s2_*`) |
-| `Semana_04/images/week4/` | all figures; `proof_*` = console screenshots; `raw/` = full-size GUI screenshots |
+| `Week_04/demo_s4_sync_long.grc` | weekly flowgraph (master + probes) |
+| `Week_04/week4_plots.py`, `week4_pluto_plots.py` | draw Figures 2–4, 6, 8, 9 and 11–14 from the measured numbers |
+| `Week_04/runs/*.log` | simulation logs (E2_sl*, E3_*, E3Q_*, E5_n*, E6_s2v) |
+| `Week_04/pluto/` | `demo_s5_pluto.py`, `demo_s5_pluto_phase_probe.py`, `run_pluto.py`, `RUN_W4_*.bat`, `p4stats.py` |
+| `Week_04/pluto/runs/` | Pluto logs and Wireshark files (`P4_*`, `P4s_*`, `P4s2_*`) |
+| `Week_04/images/week4/` | all figures; `proof_*` = console screenshots; `raw/` = full-size GUI screenshots |
 

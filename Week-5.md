@@ -57,11 +57,11 @@ With nothing injected a long frame still drifts 2.7 rad: the preamble's own erro
 | wrong side **without** correction | 23 % | 25 % | 42 % | 49 % | 50 % | 50 % | 50 % | 50 % | 50 % |
 | decoded **with** correction | 510/510 | 529/529 | 780/780 | 598/598 | 500/500 | 1370/1371 | 534/534 | 819/820 | 397/397 |
 
-![Figure 2](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_05/images/week5/fig02_flip_vs_cfo.png)
+![Figure 2](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_05/images/week5/fig02_flip_vs_cfo.png)
 
 *Figure 2: symbols on the wrong side without correction (orange) and frames decoded with it (blue).*
 
-![Exp 1 constellations](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_05/images/week5/proof_exp1_constellations.png)
+![Exp 1 constellations](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_05/images/week5/proof_exp1_constellations.png)
 
 *Probe screenshots (left without β, right with β): arcs (500 Hz), then rings (≥ 1 kHz) without; always two clusters with.*
 
@@ -80,11 +80,11 @@ With nothing injected a long frame still drifts 2.7 rad: the preamble's own erro
 | Δf from slope (Hz) | 204 | 523 | 1007 | 2000 | 5034 | 10005 | 20025 | −2002 |
 | β scatter (rad) | 0.016 | 0.016 | 0.016 | 0.016 | 0.016 | 0.017 | 0.020 | 0.016 |
 
-![Figure 1](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_05/images/week5/fig01_beta_vs_symbol.png)
+![Figure 1](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_05/images/week5/fig01_beta_vs_symbol.png)
 
 *Figure 1: β of one typical frame per run (solid) vs the prediction (dashed).*
 
-![Figure 3](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_05/images/week5/fig03_slope_check.png)
+![Figure 3](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_05/images/week5/fig03_slope_check.png)
 
 *Figure 3: Δf read back from the slope of β vs the injected Δf.*
 
@@ -103,11 +103,11 @@ With nothing injected a long frame still drifts 2.7 rad: the preamble's own erro
 | 0.4 | 8.9 dB | 0.127 | 0.131 | 0.0424 ± 0.0035 | 345 / 345 |
 | 0.6 | 5.6 dB | 0.186 | 0.207 | 0.0326 ± 0.0055 | 300 / 313 (95.8 %) |
 
-![Figure 4](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_05/images/week5/fig04_noise.png)
+![Figure 4](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_05/images/week5/fig04_noise.png)
 
 *Figure 4: β along one frame per noise level (left); scatter of β vs prediction (right).*
 
-![Exp 3 constellations](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_05/images/week5/proof_exp3_noise.png)
+![Exp 3 constellations](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_05/images/week5/proof_exp3_noise.png)
 
 *The corrected clusters grow until they touch (0.4) and overlap (0.6).*
 
@@ -127,15 +127,15 @@ A clock error slides the FFT window further each symbol, which turns each subcar
 | B, wrong sign | 20 | +48 740 | 1.4 | 0.55 | 0 % |
 | **B, matching** | 20 / 50 / 100 / 200 | −48 740 / −121 850 / −243 700 / −487 400 | 1.4 … 14.1 | 0.55 … 5.5 | **100 / 100 / 100 / 99.8 %** |
 
-![Figure 5](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_05/images/week5/fig05_sfo.png)
+![Figure 5](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_05/images/week5/fig05_sfo.png)
 
 *Figure 5: decoded frames for A, wrong sign and matching B (left); phase per subcarrier at the end of a frame: a tilt (right).*
 
 <details>
 <summary><b>Probe screenshots for Experiment 4</b></summary>
 
-![Exp 4 part A](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_05/images/week5/proof_exp4a.png)
-![Exp 4 part B](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_05/images/week5/proof_exp4b.png)
+![Exp 4 part A](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_05/images/week5/proof_exp4a.png)
+![Exp 4 part B](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_05/images/week5/proof_exp4b.png)
 
 *Part A: arcs at 20 ppm, rings from 50 ppm, with and without β. Part B: the probe (no ramp) still shows rings, but the equalizer output is clean and every frame decodes.*
 
@@ -147,7 +147,7 @@ A clock error slides the FFT window further each symbol, which turns each subcar
 
 ## 7. The weekly flowgraph
 
-![Figure 6](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_05/images/week5/fig06_gui.png)
+![Figure 6](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_05/images/week5/fig06_gui.png)
 
 *Figure 6: `demo_s5_phase.grc` (2000 Hz, noise 0.05). Bottom: the probe constellations.*
 
@@ -203,11 +203,11 @@ The experiments were repeated with a **real radio link** (`demo_s5_pluto.py`: TX
 | β scatter (rad) | 0.024 | 0.023 | 0.023 | 0.022 | 0.024 | 0.033 | 0.034 | 0.077 | 0.030 |
 | decoded / 50 s | 217 | 222 | 242 | 223 | 225 | 208 | 209 | **20** | 220 |
 
-![Figure 7](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_05/images/week5/fig07_pluto_beta.png)
+![Figure 7](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_05/images/week5/fig07_pluto_beta.png)
 
 *Figure 7: β along one typical Pluto frame (solid) vs prediction (dashed); 4× steeper than Figure 1.*
 
-![Figure 8](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_05/images/week5/fig08_pluto_slope.png)
+![Figure 8](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_05/images/week5/fig08_pluto_slope.png)
 
 *Figure 8: Δf read back from β (simulation and Pluto on the diagonal) and decoded frames per Pluto run.*
 
@@ -228,7 +228,7 @@ The experiments were repeated with a **real radio link** (`demo_s5_pluto.py`: TX
 | 45 dB | 7.3 dB | 0.152 | 0.294 | 0.189 | 7 |
 | 40 dB, **res_hz = 0** (control) | 10.7 dB | 0.103 | 0.108 | 0.000 | 184 |
 
-![Figure 9](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_05/images/week5/fig09_pluto_noise.png)
+![Figure 9](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_05/images/week5/fig09_pluto_noise.png)
 
 *Figure 9: scatter of β vs SNR: prediction, simulation and Pluto.*
 
@@ -243,7 +243,7 @@ The scatter grows as the SNR falls, but with 2000 Hz it is **1.2–1.9×** the p
 | **B** matching CFO | −48.7 kHz | −122 kHz | **−244 kHz** | **−487 kHz** | – |
 | **B**: decoded / 50 s | 205 | 143 | **0** | **0** | – |
 
-![Figure 10](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_05/images/week5/fig10_pluto_sfo.png)
+![Figure 10](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_05/images/week5/fig10_pluto_sfo.png)
 
 *Figure 10: part A and B, simulation (top, 1000-byte frames) vs Pluto (bottom, 100-byte frames).*
 
@@ -252,14 +252,14 @@ The scatter grows as the SNR falls, but with 2000 Hz it is **1.2–1.9×** the p
 
 ### 10.4 Screenshots
 
-![Figure 11](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_05/images/week5/fig11_pluto_constellations.png)
+![Figure 11](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_05/images/week5/fig11_pluto_constellations.png)
 
 *Figure 11: Pluto GUI: c_long, equalizer output (top), probe without (bottom left) and with β (bottom right). 2000 Hz: arcs → two clean clusters. 10/20 kHz: ring → clusters stretched along I (ICI). 40 dB: same, noisier. 50 ppm: crescents with and without β (a tilt). 200 ppm alone and 100 ppm + matching CFO: broken. 20 ppm + matching CFO: clean.*
 
 <details>
 <summary><b>Full-size Pluto screenshots</b></summary>
 
-[no offset](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_05/images/week5/raw/pluto_base.jpg) · [1000 B](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_05/images/week5/raw/pluto_base1000.jpg) · [2000 Hz](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_05/images/week5/raw/pluto_r2000.jpg) · [10 kHz](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_05/images/week5/raw/pluto_r10000.jpg) · [20 kHz](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_05/images/week5/raw/pluto_r20000.jpg) · [att 40, 2000 Hz](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_05/images/week5/raw/pluto_att40_r2000.jpg) · [att 40, 0 Hz](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_05/images/week5/raw/pluto_att40_r0.jpg) · [50 ppm](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_05/images/week5/raw/pluto_s50.jpg) · [200 ppm](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_05/images/week5/raw/pluto_s200.jpg) · [20 ppm wrong sign](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_05/images/week5/raw/pluto_s20c.jpg) · [20 ppm matching](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_05/images/week5/raw/pluto_s20cn.jpg) · [100 ppm matching](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Semana_05/images/week5/raw/pluto_s100cn.jpg)
+[no offset](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_05/images/week5/raw/pluto_base.jpg) · [1000 B](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_05/images/week5/raw/pluto_base1000.jpg) · [2000 Hz](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_05/images/week5/raw/pluto_r2000.jpg) · [10 kHz](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_05/images/week5/raw/pluto_r10000.jpg) · [20 kHz](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_05/images/week5/raw/pluto_r20000.jpg) · [att 40, 2000 Hz](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_05/images/week5/raw/pluto_att40_r2000.jpg) · [att 40, 0 Hz](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_05/images/week5/raw/pluto_att40_r0.jpg) · [50 ppm](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_05/images/week5/raw/pluto_s50.jpg) · [200 ppm](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_05/images/week5/raw/pluto_s200.jpg) · [20 ppm wrong sign](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_05/images/week5/raw/pluto_s20c.jpg) · [20 ppm matching](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_05/images/week5/raw/pluto_s20cn.jpg) · [100 ppm matching](https://github.com/up202303582-commits/T01G4-SDRproject/raw/main/Week_05/images/week5/raw/pluto_s100cn.jpg)
 
 </details>
 
@@ -280,10 +280,10 @@ The scatter grows as the SNR falls, but with 2000 Hz it is **1.2–1.9×** the p
 
 | File | Content |
 |---|---|
-| `Semana_05/demo_s5_phase.grc` / `.py` | weekly flowgraph (with the CFO fix) |
-| `Semana_05/week5_plots.py`, `week5_pluto_plots.py` | numbers and Figures 1–5 / 7–10 from the logs |
-| `Semana_05/runs/W5_*.log` | simulation logs |
-| `Semana_05/pluto/` | `demo_s5_pluto.py`, `demo_s5_pluto_phase_probe.py`, `run_pluto.py`, `RUN_W5_PLUTO.bat`, `p5stats.py` |
-| `Semana_05/pluto/runs/P5_*` | Pluto logs and Wireshark files |
-| `Semana_05/images/week5/` | figures; `proof_*` / `raw/` = GUI screenshots |
+| `Week_05/demo_s5_phase.grc` / `.py` | weekly flowgraph (with the CFO fix) |
+| `Week_05/week5_plots.py`, `week5_pluto_plots.py` | numbers and Figures 1–5 / 7–10 from the logs |
+| `Week_05/runs/W5_*.log` | simulation logs |
+| `Week_05/pluto/` | `demo_s5_pluto.py`, `demo_s5_pluto_phase_probe.py`, `run_pluto.py`, `RUN_W5_PLUTO.bat`, `p5stats.py` |
+| `Week_05/pluto/runs/P5_*` | Pluto logs and Wireshark files |
+| `Week_05/images/week5/` | figures; `proof_*` / `raw/` = GUI screenshots |
 

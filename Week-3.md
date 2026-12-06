@@ -304,8 +304,8 @@ A wrong delay is a good debugging exercise: separate "does not detect" (Week 2: 
 ---
 
 ### Files
-* `Semana_03/demo_s3_sync_long.grc` — weekly flowgraph (sections 6–7).
-* `Semana_03/README_Semana03.md` — notes in Portuguese.
+* `Week_03/demo_s3_sync_long.grc` — weekly flowgraph (sections 6–7).
+* `Week_03/README_Week03.md` — notes in Portuguese.
 * Simulation scripts (not yet in the repository): `scripts/sim.py` (receiver chain), `scripts/semana3.py` (all tables and figures), `scripts/artigo.py` (paper figures).
 * `framedecoding_semana3.grc` — corrected Pluto flowgraph (section 5).
 
