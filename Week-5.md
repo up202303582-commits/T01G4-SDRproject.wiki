@@ -282,7 +282,7 @@ The scatter grows as the SNR falls, but with 2000 Hz it is **1.2–1.9×** the p
 |---|---|
 | `Week_05/demo_s5_phase.grc` / `.py` | weekly flowgraph (with the CFO fix) |
 | `Week_05/week5_plots.py`, `week5_pluto_plots.py` | numbers and Figures 1–5 / 7–10 from the logs |
-| `Week_05/runs/W5_*.log` | simulation logs |
+| `Week_05/runs/W5_*.log.gz` | simulation logs (gzip-compressed; open with 7-Zip) |
 | `Week_05/pluto/` | `demo_s5_pluto.py`, `demo_s5_pluto_phase_probe.py`, `run_pluto.py`, `RUN_W5_PLUTO.bat`, `p5stats.py` |
 | `Week_05/pluto/runs/P5_*` | Pluto logs and Wireshark files |
 | `Week_05/images/week5/` | figures; `proof_*` / `raw/` = GUI screenshots |
